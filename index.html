@@ -65,11 +65,29 @@ h2{font-size:clamp(30px,5vw,48px);margin:48px 0 16px}
 .map{min-height:260px;margin-top:24px;border:1px solid var(--line);background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 40px),var(--surface);display:grid;place-items:center;text-align:center;padding:20px}
 .pin{width:18px;height:18px;background:var(--teal);border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:0 auto 10px}
 footer{border-top:1px solid var(--line);padding:24px 5vw;color:var(--muted);font-size:14px;text-align:center}
-@media (max-width:760px){.hero,.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}nav a{margin:0 14px 0 0}}
+.kitchen .ph{min-height:300px}.kitchen .ph.d2{background-position:center 86%}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--teal);background:transparent;border-radius:2px;cursor:pointer;padding:0;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);transition:transform .2s,opacity .2s}
+.burger:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:760px){
+header{flex-wrap:wrap}
+.burger{display:flex}
+nav{display:none;width:100%;flex-direction:column}
+nav.open{display:flex}
+nav a{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.hero,.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+.ph.img{min-height:0;background-size:cover}
+.ph.p1{aspect-ratio:375/500}.ph.p2{aspect-ratio:596/335}.ph.p3{aspect-ratio:386/518}.ph.p4{aspect-ratio:386/518}.ph.p5{aspect-ratio:3/4}
+.ph.d1,.ph.d4{aspect-ratio:678/452}.ph.d2{aspect-ratio:399/501}.ph.d3{aspect-ratio:660/464}
+}
 </style>
 </head>
 <body>
 <header><a class="logo" href="#home">Atmosfera</a>
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav><a href="#home" data-p="home">Главная</a><a href="#menu" data-p="menu">Меню</a><a href="#contacts" data-p="contacts">Контакты и доставка</a></nav></header>
 <main>
 <section class="page" id="home">
@@ -81,7 +99,7 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;color:var(--muted);font
 <p class="intro">Два зала и летняя терраса с видом на аллею. Здесь можно пообедать с коллегами, отметить день рождения или просто выпить кофе.</p>
 <div class="grid"><div class="ph img p5"><span>Главный зал</span></div><div class="ph img p4"><span>Веранда у воды</span></div><div class="ph img p2"><span>Вид с озера</span></div></div>
 <h2>Из нашей кухни</h2>
-<div class="grid"><div class="ph img d2"><span>Стейк рибай</span></div><div class="ph img d3"><span>Паста с морепродуктами</span></div><div class="ph img d1"><span>Плов по-самаркандски</span></div></div>
+<div class="grid kitchen"><div class="ph img d2"><span>Стейк рибай</span></div><div class="ph img d3"><span>Паста с морепродуктами</span></div><div class="ph img d1"><span>Плов по-самаркандски</span></div></div>
 <a class="btn" href="#menu">Всё меню и цены</a>
 </section>
 
@@ -95,16 +113,16 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;color:var(--muted);font
 <section class="page" id="contacts">
 <h2>Контакты и доставка</h2>
 <div class="cols">
-<div class="card"><h3>Где мы</h3><p>г. Ташкент, ул. Амира Темура, 15<br>Рядом со сквером, вход со стороны аллеи.</p>
-<p><b>Работаем:</b> ежедневно 11:00–24:00</p>
-<p><b>Телефон:</b> <a href="tel:+998901234567">+998 90 123-45-67</a><br><b>Telegram:</b> <a href="#contacts">@atmosfera_uz</a><br><b>Почта:</b> <a href="mailto:hello@atmosfera.uz">hello@atmosfera.uz</a></p></div>
+<div class="card"><h3>Где мы</h3><p>Minor Mahallah<br>Рядом с японским садом, вход со стороны парка.</p>
+<p><b>Работаем:</b> ежедневно 10:00–23:00</p>
+<p><b>Телефон:</b> <a href="tel:+998337017722">+998 33 701 77 22</a><br><b>Telegram:</b> <a href="#contacts">@atmosfera_uz</a><br><b>Почта:</b> <a href="mailto:hello@atmosfera.uz">hello@atmosfera.uz</a></p></div>
 <div class="card"><h3>Доставка</h3><ul><li>Время доставки: 40–60 минут</li><li>Стоимость: 15 000 сум, бесплатно от 200 000 сум</li><li>Минимальный заказ: 80 000 сум</li><li>Заказ по телефону или в Telegram</li><li>Оплата: наличными, картой, Payme, Click</li></ul>
-<a class="btn" href="tel:+998901234567">Заказать по телефону</a></div></div>
-<div class="map"><div><div class="pin"></div><b>Atmosfera</b><br>ул. Амира Темура, 15</div></div>
+<a class="btn" href="tel:+998337017722">Заказать по телефону</a></div></div>
+<div class="map"><div><div class="pin"></div><b>Atmosfera</b><br>Minor Mahallah</div></div>
 <div class="grid"><div class="ph img p1"><span>Арка у входа</span></div><div class="ph img p3"><span>Как нас найти</span></div><div class="ph img p2"><span>Вечерний вид</span></div></div>
 </section>
 </main>
-<footer>© 2026 Atmosfera. Ежедневно 11:00–24:00</footer>
+<footer>© 2026 Atmosfera. Ежедневно 10:00–23:00</footer>
 <script>
 var M={"Закуски":[["Брускетта с томатами","Томаты, базилик, оливковое масло","38 000"],["Хумус с лепёшкой","Нут, тахини, лимон","42 000"],["Цезарь с курицей","Романо, пармезан, соус","58 000"],["Греческий салат","Овощи, фета, маслины","48 000"]],
 "Горячее":[["Стейк рибай","Говядина, овощи гриль, соус","235 000","d2"],["Лосось на гриле","Лосось, спаржа, лимонный соус","145 000"],["Плов по-самаркандски","Баранина, рис, нут, чеснок","68 000","d1"],["Лагман","Домашняя лапша, говядина, овощи","56 000"]],
@@ -120,6 +138,11 @@ function route(){var h=(location.hash||"#home").slice(1);if(!document.getElement
 [].forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("on",p.id===h)});
 [].forEach.call(document.querySelectorAll("nav a"),function(a){a.classList.toggle("on",a.dataset.p===h)});window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
+var bg=document.getElementById("burger"),nv=document.querySelector("nav");
+function closeM(){nv.classList.remove("open");bg.setAttribute("aria-expanded","false")}
+bg.onclick=function(){var o=nv.classList.toggle("open");bg.setAttribute("aria-expanded",String(o))};
+nv.onclick=function(e){if(e.target.tagName==="A")closeM()};
+window.addEventListener("hashchange",closeM);
 </script>
 </body>
 </html>
